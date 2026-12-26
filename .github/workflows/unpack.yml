@@ -1,0 +1,24 @@
+# Unpacks KOVAX-Release.zip on the draft into its three files
+name: Unpack
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag=v0.1.0; t=$(mktemp -d); cd "$t"
+          gh release download "$tag" -p KOVAX-Release.zip
+          unzip -q KOVAX-Release.zip
+          cd KOVAX-Release
+          echo "c7c00e66fd24715aa88a1d73f71324f80e3392439cee3d1eeebb9c4b0ed95ff8  KOVAX-0.1.0-source.zip" | sha256sum -c
+          echo "92bcaa3fbb875adbd1fd634c9b9c0e906bc03d50ab38201f4871dc55a85822a2  KOVAX-Setup-0.1.0.exe" | sha256sum -c
+          sha256sum -c SHA256SUMS.txt
+          gh release upload "$tag" KOVAX-Setup-0.1.0.exe KOVAX-0.1.0-source.zip SHA256SUMS.txt --clobber
+          gh release delete-asset "$tag" KOVAX-Release.zip --yes
+          gh release view "$tag" --json isDraft,assets --jq '.isDraft, (.assets[] | "\(.name) \(.size)")'
