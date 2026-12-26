@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.cache/
+bin/
+installer/files.nsh
+native/panel/data.h
+assets/panel/kovax-panel.dll

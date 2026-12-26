@@ -1,0 +1,25 @@
+{
+  "name": "kovax",
+  "productName": "KOVAX",
+  "version": "0.1.0",
+  "build": 8,
+  "description": "Independent Windows performance runner",
+  "main": "src/main.js",
+  "author": "SunsetX",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "repository": "https://github.com/diablo4466/KOVAX",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/*.test.mjs\"",
+    "native": "bash native/build.sh",
+    "dist": "node tools/build.mjs"
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.1",
+    "resedit": "^3.1.1"
+  },
+  "devDependencies": {
+    "electron": "45.8.2"
+  }
+}

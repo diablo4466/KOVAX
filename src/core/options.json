@@ -1,0 +1,263 @@
+[
+  {
+    "name": "Start",
+    "items": [
+      {
+        "key": "skipIntro",
+        "label": "Skip the intro",
+        "about": "Goes straight to the menu, so the game opens faster.",
+        "choices": [
+          ["on", "On"],
+          ["off", "Off"]
+        ],
+        "normal": "On"
+      },
+      {
+        "key": "power",
+        "label": "High performance power plan while I play",
+        "about": "Switches Windows to its High performance plan when the game starts and back to yours when it closes. Best on desktop PCs.",
+        "choices": [
+          ["on", "On"],
+          ["off", "Off"]
+        ],
+        "normal": "Off"
+      },
+      {
+        "key": "LARP_GAME_LANGUAGE",
+        "label": "Game language",
+        "about": "Text and subtitles. Normally the language of Windows.",
+        "choices": [
+          ["en-US", "English"],
+          ["en-GB", "English (UK)"],
+          ["de-DE", "German"],
+          ["fr-FR", "French"],
+          ["es-ES", "Spanish"],
+          ["es-MX", "Spanish (Mexico)"],
+          ["it-IT", "Italian"],
+          ["pt-BR", "Portuguese (Brazil)"],
+          ["pl-PL", "Polish"],
+          ["ru-RU", "Russian"],
+          ["ja-JP", "Japanese"],
+          ["ko-KR", "Korean"],
+          ["zh-CN", "Chinese (simplified)"],
+          ["zh-TW", "Chinese (traditional)"]
+        ],
+        "normal": "Windows language"
+      }
+    ]
+  },
+  {
+    "name": "Processor",
+    "items": [
+      {
+        "key": "LARP_SUBRENDER_WORKERS",
+        "label": "Render threads",
+        "about": "How many threads prepare each frame. Automatic uses 8 on processors with 16 threads or more, else 5.",
+        "choices": [
+          ["auto", "Automatic"],
+          ["5", "5"],
+          ["6", "6"],
+          ["7", "7"],
+          ["8", "8"]
+        ],
+        "normal": "Made for your processor"
+      },
+      {
+        "key": "LARP_ASYNC_COMPUTE",
+        "label": "Async compute",
+        "about": "Lets the card work on two things at once. Usually faster and steadier. More than 5 render threads switch it off.",
+        "choices": [
+          ["1", "On"],
+          ["0", "Off"]
+        ],
+        "normal": "Made for your processor"
+      }
+    ]
+  },
+  {
+    "name": "Textures and video memory",
+    "items": [
+      {
+        "key": "LARP_TEXTURE_POLICY",
+        "label": "Texture memory",
+        "about": "Uses spare video memory so textures come back faster. Helps on cards with 10 GB or more.",
+        "choices": [
+          ["off", "Normal"],
+          ["vram", "Use spare memory"],
+          ["full", "Use spare memory, sharpen faster"]
+        ],
+        "normal": "Normal"
+      },
+      {
+        "key": "LARP_KEPT_MIPS_MB",
+        "label": "Texture cache",
+        "about": "Textures kept for quick reuse. Higher means less loading on the road, and more video memory.",
+        "choices": [
+          ["256", "256 MB"],
+          ["512", "512 MB"],
+          ["1024", "1 GB"],
+          ["2048", "2 GB"]
+        ],
+        "normal": "Automatic"
+      },
+      {
+        "key": "LARP_MIP_BIAS",
+        "label": "Texture sharpness with an upscaler",
+        "about": "How sharp textures stay when fewer pixels are drawn. Very sharp can shimmer.",
+        "choices": [
+          ["stable", "Stable"],
+          ["auto-soft", "Sharp"],
+          ["auto", "Very sharp"],
+          ["off", "As the game does it"]
+        ],
+        "normal": "Stable"
+      },
+      {
+        "key": "LARP_DSTORAGE_CACHE_GB",
+        "label": "Disk cache for loading",
+        "about": "The most disk space unpacked game data may use. Lower it if your drive is small.",
+        "choices": [
+          ["32", "32 GB"],
+          ["64", "64 GB"],
+          ["128", "128 GB"],
+          ["256", "256 GB"]
+        ],
+        "normal": "By free space, at most 64 GB"
+      }
+    ]
+  },
+  {
+    "name": "Shaders and stutter",
+    "items": [
+      {
+        "key": "LARP_KEEP_GRAPHICS_PIPELINES",
+        "label": "Keep pipelines in memory",
+        "about": "Less stutter in places you have been. Turn it off when memory runs short on a 16 GB PC.",
+        "choices": [
+          ["drawn", "What was used"],
+          ["base", "More"],
+          ["0", "Off"]
+        ],
+        "normal": "Automatic"
+      },
+      {
+        "key": "LARP_LAZY_PIPELINES",
+        "label": "Build pipelines while playing",
+        "about": "On starts the game sooner but stutters more.",
+        "choices": [
+          ["1", "On"],
+          ["0", "Off"]
+        ],
+        "normal": "Off"
+      }
+    ]
+  },
+  {
+    "name": "Picture and screen",
+    "items": [
+      {
+        "key": "LARP_VSYNC",
+        "label": "VSync",
+        "about": "No tearing, with a little more input delay.",
+        "choices": [["1", "On"]],
+        "normal": "Off"
+      },
+      {
+        "key": "LARP_NO_TEARING",
+        "label": "Allow tearing",
+        "about": "Off holds every frame until the screen is ready.",
+        "choices": [["1", "Off"]],
+        "normal": "On"
+      },
+      {
+        "key": "LARP_DLSS_PRESET",
+        "label": "DLSS model",
+        "about": "Which DLSS model scales the picture up. Newer ones look better and cost a little more. NVIDIA only.",
+        "choices": [
+          ["E", "E"],
+          ["F", "F"],
+          ["J", "J"],
+          ["K", "K"],
+          ["L", "L"],
+          ["M", "M"]
+        ],
+        "normal": "Best for your card"
+      },
+      {
+        "key": "LARP_RT",
+        "label": "Ray tracing",
+        "about": "Off saves a lot of work, and light and reflections look different or wrong. Experimental.",
+        "choices": [
+          ["hardware", "On"],
+          ["off", "Off"]
+        ],
+        "normal": "On"
+      },
+      {
+        "key": "LARP_ULTRAWIDE",
+        "label": "Ultrawide",
+        "about": "For 21:9 and 32:9 screens.",
+        "choices": [
+          ["1", "On"],
+          ["0", "Off"]
+        ],
+        "normal": "By your screen"
+      },
+      {
+        "key": "LARP_WEATHER_FIX",
+        "label": "Weather fix",
+        "about": "Keeps the weather changing the way it should.",
+        "choices": [
+          ["1", "On"],
+          ["0", "Off"]
+        ],
+        "normal": "On"
+      }
+    ]
+  },
+  {
+    "name": "PlayStation controller",
+    "items": [
+      {
+        "key": "LARP_DS_TRIGGERS",
+        "label": "Adaptive triggers",
+        "about": "For the DualSense.",
+        "choices": [["0", "Off"]],
+        "normal": "On"
+      },
+      {
+        "key": "LARP_DS_TRIGGER_STRENGTH",
+        "label": "Trigger strength",
+        "about": "How hard the triggers push back.",
+        "choices": [
+          ["strong", "Strong"],
+          ["medium", "Medium"],
+          ["weak", "Weak"],
+          ["off", "Off"]
+        ],
+        "normal": "Strong"
+      },
+      {
+        "key": "LARP_DS_HAPTICS",
+        "label": "Haptics",
+        "about": "Fine vibration in the DualSense.",
+        "choices": [["0", "Off"]],
+        "normal": "On"
+      },
+      {
+        "key": "LARP_DS_SPEAKER",
+        "label": "Controller speaker",
+        "about": "Sounds from the DualSense itself.",
+        "choices": [["0", "Off"]],
+        "normal": "On"
+      },
+      {
+        "key": "LARP_DS_POLICE_RADIO",
+        "label": "Police radio on the controller",
+        "about": "The police radio comes from the DualSense.",
+        "choices": [["0", "Off"]],
+        "normal": "On"
+      }
+    ]
+  }
+]
