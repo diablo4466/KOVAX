@@ -1,0 +1,32 @@
+# Puts the source of the newest release, also a draft, on this page
+name: Source
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[0].tag_name')
+          [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          v=${tag#v}; t=$(mktemp -d)
+          gh release download "$tag" -D "$t" -p "KOVAX-$v-source.zip" -p "KOVAX-Setup-$v.exe" -p SHA256SUMS.txt
+          (cd "$t" && sha256sum -c SHA256SUMS.txt)
+          unzip -q "$t/KOVAX-$v-source.zip" -d "$t/s"
+          test -f "$t/s/KOVAX-$v/package.json"
+          rsync -a --delete --exclude /.git "$t/s/KOVAX-$v/" ./
+          git config user.name SunsetX
+          git config user.email 373321210+diablo4466@users.noreply.github.com
+          git add -A
+          git diff --cached --quiet || git commit -qm "KOVAX $v"
+          git push origin HEAD:main
